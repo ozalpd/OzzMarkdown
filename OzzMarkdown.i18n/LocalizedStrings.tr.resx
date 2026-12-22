@@ -138,6 +138,9 @@
   <data name="OpenFile" xml:space="preserve">
     <value>Dosya Aç</value>
   </data>
+  <data name="ReloadFile" xml:space="preserve">
+    <value>Dosyayı Yeniden Yükle</value>
+  </data>
   <data name="Version" xml:space="preserve">
     <value>Sürüm:</value>
   </data>

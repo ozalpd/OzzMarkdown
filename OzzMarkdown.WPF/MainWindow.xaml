@@ -63,6 +63,28 @@
                            MouseLeftButtonDown="RecentFilesLabel_MouseLeftButtonDown">
                 </TextBlock>
             </Grid>
+            <Button Style="{StaticResource IconButtonStyle-28x24}"
+                    ToolTip="{x:Static i18n:LocalizedStrings.ReloadFile}"
+                    Command="{Binding ReloadFileCommand}">
+                <Viewbox Width="18" Height="18">
+                    <Path Margin="0">
+                        <Path.Style>
+                            <Style TargetType="Path">
+                                <Setter Property="Fill" Value="{DynamicResource {x:Static SystemColors.ControlTextBrushKey}}"/>
+                                <Setter Property="Data" Value="{StaticResource arrow-clockwise}"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding IsEnabled, RelativeSource={RelativeSource AncestorType=Button}}" Value="False">
+                                        <Setter Property="Fill" Value="#808890"/>
+                                    </DataTrigger>
+                                    <DataTrigger Binding="{Binding IsMouseOver, RelativeSource={RelativeSource AncestorType=Button}}" Value="True">
+                                        <Setter Property="Fill" Value="{DynamicResource {x:Static SystemColors.ActiveCaptionTextBrushKey}}"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Path.Style>
+                    </Path>
+                </Viewbox>
+            </Button>
             <ToggleButton Style="{StaticResource ToggleButtonStyle-AutoX24}"
                           ToolTip="{x:Static i18n:LocalizedStrings.GenerateTocTooltip}"
                           IsChecked="{Binding GenerateToc}">

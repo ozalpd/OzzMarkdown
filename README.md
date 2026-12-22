@@ -13,6 +13,7 @@ It focuses on clean rendering, developer‑friendly utilities, and optional work
 - Cross-project shared core library (`OzzMarkdown.Core`)
 - MVVM-based WPF desktop frontend
 - Recent-file history with persistence and a toolbar selector
+- Reload the currently open Markdown file from disk
 - Built-in English and Turkish localization
 - Bootstrap Icons integrated as native WPF resources
 

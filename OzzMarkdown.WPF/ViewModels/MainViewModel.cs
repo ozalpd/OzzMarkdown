@@ -26,6 +26,9 @@ public class MainViewModel : AbstractViewModel
 
         CheckForUpdatesCommand = new RelayCommand(async () => await CheckForUpdatesAsync());
         OpenFileCommand = new RelayCommand(async () => await OpenMarkdownFileAsync());
+        ReloadFileCommand = new RelayCommand(
+            async () => await ReloadMarkdownFileAsync(),
+            () => !string.IsNullOrWhiteSpace(CurrentFilePath) && File.Exists(CurrentFilePath));
         ShowAboutCommand = new RelayCommand(ShowAboutDialog);
 
         var settings = AppSettings.GetAppSettings();
@@ -42,6 +45,8 @@ public class MainViewModel : AbstractViewModel
 
     public RelayCommand OpenFileCommand { get; }
 
+    public RelayCommand ReloadFileCommand { get; }
+
     public RelayCommand ShowAboutCommand { get; }
 
     public GitHubRelease? LatestRelease { get; private set; }
@@ -55,6 +60,7 @@ public class MainViewModel : AbstractViewModel
             {
                 _currentFilePath = value;
                 RaisePropertyChanged(nameof(CurrentFilePath));
+                ReloadFileCommand.RaiseCanExecuteChanged();
             }
         }
     }
@@ -153,10 +159,19 @@ public class MainViewModel : AbstractViewModel
         await LoadMarkdownFileAsync(filePath);
     }
 
+    private async Task ReloadMarkdownFileAsync()
+    {
+        if (!string.IsNullOrWhiteSpace(CurrentFilePath))
+        {
+            await LoadMarkdownFileAsync(CurrentFilePath);
+        }
+    }
+
     public async Task LoadMarkdownFileAsync(string filePath)
     {
         if (string.IsNullOrEmpty(filePath) || !File.Exists(filePath))
         {
+            ReloadFileCommand.RaiseCanExecuteChanged();
             return;
         }
         try

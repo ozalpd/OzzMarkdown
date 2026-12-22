@@ -149,7 +149,16 @@ namespace OzzMarkdown.i18n {
                 return ResourceManager.GetString("OpenFile", resourceCulture);
             }
         }
-        
+
+        /// <summary>
+        ///   Looks up a localized string similar to Reload File.
+        /// </summary>
+        public static string ReloadFile {
+            get {
+                return ResourceManager.GetString("ReloadFile", resourceCulture);
+            }
+        }
+
         /// <summary>
         ///   Looks up a localized string similar to Recent Markdown files.
         /// </summary>

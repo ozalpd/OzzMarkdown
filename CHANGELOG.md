@@ -5,6 +5,11 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.11] - 2026-12-22
+
+### Added
+- Added a localized toolbar button to reload the currently open Markdown file from disk.
+
 ## [0.1.10] - 2026-10-19
 
 ### Added
@@ -91,6 +96,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Localization support (English and Turkish) via `OzzMarkdown.i18n`.
 
 [Unreleased]: https://github.com/ozalpd/OzzMarkdown/commits/main
+[0.1.11]: https://github.com/ozalpd/OzzMarkdown/releases/tag/v0.1.11
 [0.1.10]: https://github.com/ozalpd/OzzMarkdown/releases/tag/v0.1.10
 [0.1.9]: https://github.com/ozalpd/OzzMarkdown/releases/tag/v0.1.9
 [0.1.8]: https://github.com/ozalpd/OzzMarkdown/releases/tag/v0.1.8
